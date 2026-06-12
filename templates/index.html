@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sorting Algorithm Explorer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <header class="page-header">
+        <h1>Sorting Algorithm Explorer</h1>
+        <p class="subtitle">Choose an algorithm to see a live animated visualization, step counts, and timing on your own data.</p>
+    </header>
+
+    <div class="input-section">
+        <div class="input-group">
+            <label for="arrayInput">Array Elements (comma separated)</label>
+            <input type="text" id="arrayInput" value="45, 23, 89, 12, 77, 4, 90, 34, 56, 11">
+        </div>
+
+        <div class="controls-row">
+            <div class="control-block">
+                <label for="arraySize">Random array size: <span id="arraySizeLabel">30</span></label>
+                <input type="range" id="arraySize" min="5" max="150" value="30">
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button id="randomBtn" class="secondary">Generate Random Array</button>
+            <button id="compareBtn">Compare All Algorithms</button>
+        </div>
+    </div>
+
+    < div class="comparison-section input-section" id="comparisonSection" style="display:none;">
+        <h3 class="chart-title">Operations Comparison</h3>
+        <canvas id="comparisonChart" height="120"></canvas>
+        <div class="output-preview" id="sortedOutput"></div>
+    </div>
+
+    <h2 class="section-title">Choose an Algorithm</h2>
+    <div class="dashboard-grid">
+        {% for key, algo in algorithms.items() %}
+        <a class="card algo-card {{ key }}" href="#" data-key="{{ key }}">
+            <h3>{{ algo.name }}</h3>
+            <p class="card-desc">{{ algo.desc }}</p>
+            <div class="complexity">{{ algo.complexity }}</div>
+        </a>
+        {% endfor %}
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='home.js') }}"></script>
+</body>
+</html>

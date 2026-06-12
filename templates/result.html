@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ algo_name }} — Visualizer</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<div class="container">
+    <a href="{{ url_for('home') }}" class="back-link">&larr; Back to Algorithms</a>
+
+    <header class="page-header">
+        <h1>{{ algo_name }}</h1>
+        <p class="subtitle">{{ algo_desc }}</p>
+        <div class="complexity big">{{ algo_complexity }}</div>
+    </header>
+
+    <div class="input-section">
+        <div class="input-group">
+            <label for="arrayInput">Array Elements (comma separated)</label>
+            <input type="text" id="arrayInput" value="45, 23, 89, 12, 77, 4, 90, 34, 56, 11">
+        </div>
+
+        <div class="controls-row">
+            <div class="control-block">
+                <label for="arraySize">Random array size: <span id="arraySizeLabel">30</span></label>
+                <input type="range" id="arraySize" min="5" max="150" value="30">
+            </div>
+            <div class="control-block">
+                <label for="speedRange">Animation speed</label>
+                <input type="range" id="speedRange" min="1" max="100" value="50">
+            </div>
+            <div class="control-block">
+                <label for="algoSwitch">Switch algorithm</label>
+                <select id="algoSwitch">
+                    {% for key, algo in algorithms.items() %}
+                    <option value="{{ key }}" {% if key == algo_key %}selected{% endif %}>{{ algo.name }}</option>
+                    {% endfor %}
+                </select>
+            </div>
+        </div>
+
+        <div class="btn-container">
+            <button id="randomBtn" class="secondary">Generate Random Array</button>
+            <button id="visualizeBtn">Visualize</button>
+            <button id="benchmarkBtn">Run Benchmark</button>
+        </div>
+    </div>
+
+    <div class="visualizer-section">
+        <div class="visualizer-header">
+            <h3>Live Visualization</h3>
+            <div class="viz-stats">
+                <span id="vizComparisons">Comparisons: 0</span>
+                <span id="vizSwaps">Swaps: 0</span>
+                <span id="vizStatus" class="status-idle">Idle</span>
+            </div>
+        </div>
+        <div id="barsContainer" class="bars-container"></div>
+        <div class="legend">
+            <span class="legend-item"><i class="dot default"></i> Unsorted</span>
+            <span class="legend-item"><i class="dot comparing"></i> Comparing</span>
+            <span class="legend-item"><i class="dot swapping"></i> Swapping</span>
+            <span class="legend-item"><i class="dot pivot"></i> Pivot</span>
+            <span class="legend-item"><i class="dot sorted"></i> Sorted</span>
+        </div>
+    </div>
+
+    <div class="dashboard-grid two-up">
+        <div class="card result-card">
+            <h3>Step Count</h3>
+            <div class="metric-value" id="resultSteps">-</div>
+            <div class="metric-label">Total operations performed</div>
+        </div>
+        <div class="card result-card">
+            <h3>Execution Time</h3>
+            <div class="metric-value time" id="resultTime">-</div>
+            <div class="metric-label">Backend measured runtime</div>
+        </div>
+    </div>
+
+    <div class="input-section chart-section">
+        <h3 class="chart-title">Performance Chart</h3>
+        <canvas id="resultChart" height="100"></canvas>
+    </div>
+
+    <div class="output-preview" id="sortedOutput">
+        Ready. Click "Visualize" to see {{ algo_name }} in action, or "Run Benchmark" for stats.
+    </div>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="{{ url_for('static', filename='result.js') }}"></script>
+<script>
+    window.ALGO_KEY = "{{ algo_key }}";
+</script>
+</body>
+</html>
